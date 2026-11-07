@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Selection — Premium Car Importer &amp; Showroom, Dhaka</title>
+  <meta name="description" content="Car Selection — brand new and reconditioned luxury vehicles in Dhaka since 1997. Toyota, Land Rover, Lexus, Mercedes-Benz, BMW, Honda and more.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/car-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Car Selection home"><img src="assets/car-logo.png" alt="Car Selection — Car Importer &amp; Sales Centre"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#inventory">Inventory</a>
+      <a href="#brands">Brands</a>
+      <a href="#story">Our Story</a>
+      <a href="#showrooms">Showrooms</a>
+    </nav>
+    <a class="nav__call" href="tel:+8801843774029"><span class="dot"></span>+88 01843-774029</a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO: 3D SHOWROOM STAGE ============ -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured cars">
+      <div class="hero__glow"></div>
+      <div class="hero__bgword" id="heroWord" aria-hidden="true">PRADO</div>
+
+      <div class="hero__head">
+        <p class="eyebrow">Since 1997 · Dhaka</p>
+        <h1 class="hero__title">The <em>finest</em> collection<br>of cars in Bangladesh</h1>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="stage__track" id="track"></div>
+        <div class="stage__floor"></div>
+      </div>
+
+      <div class="hero__info" id="heroInfo" aria-live="polite">
+        <div class="hero__meta">
+          <span class="tag" id="hCond">New</span>
+          <span id="hBrand">Toyota</span>
+        </div>
+        <h2 class="hero__model" id="hModel">Land Cruiser LC300</h2>
+        <ul class="hero__specs" id="hSpecs"></ul>
+        <div class="hero__price"><small>Price from</small><strong id="hPrice">৳ 3.08 Cr</strong></div>
+        <div class="hero__cta">
+          <button class="btn btn--red" id="hView">View details</button>
+          <a class="btn btn--ghost" href="#inventory">Browse all cars</a>
+        </div>
+      </div>
+
+      <div class="hero__controls">
+        <button class="arrow" id="prev" aria-label="Previous car"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="counter"><span id="cur">01</span><i><b id="bar"></b></i><span id="tot">08</span></div>
+        <button class="arrow" id="next" aria-label="Next car"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <a href="#stats" class="scrollcue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" id="stats">
+      <div class="stat"><strong data-count="1997" data-plain>1997</strong><span>Serving Dhaka since</span></div>
+      <div class="stat"><strong data-count="11">11</strong><span>Years Highest Taxpayer</span></div>
+      <div class="stat"><strong data-count="3">3</strong><span>Showrooms in Dhaka</span></div>
+      <div class="stat"><strong data-count="0" id="statCars">0</strong><span>Cars in stock</span></div>
+    </section>
+
+    <!-- ============ BRANDS ============ -->
+    <section class="brands" id="brands">
+      <div class="section-head reveal">
+        <p class="eyebrow">Shop by brand</p>
+        <h2 class="h2">Pick a <em>marque</em></h2>
+      </div>
+      <div class="brands__grid" id="brandGrid"></div>
+    </section>
+
+    <!-- ============ BODY TYPES (horizontal scroll) ============ -->
+    <section class="types" id="types">
+      <div class="types__pin">
+        <div class="section-head reveal">
+          <p class="eyebrow">Shop by body type</p>
+          <h2 class="h2">Find your <em>shape</em></h2>
+        </div>
+        <div class="types__rail" id="typeRail"></div>
+      </div>
+    </section>
+
+    <!-- ============ INVENTORY ============ -->
+    <section class="inventory" id="inventory">
+      <div class="section-head reveal">
+        <p class="eyebrow">Inventory</p>
+        <h2 class="h2">Our <em>collection</em></h2>
+      </div>
+
+      <div class="inv">
+        <aside class="filters" id="filters" aria-label="Filters">
+          <div class="filters__top">
+            <h3>Filter</h3>
+            <button class="link" id="reset">Reset all</button>
+            <button class="filters__close" id="filtersClose" aria-label="Close filters">×</button>
+          </div>
+
+          <label class="field field--search">
+            <span class="sr">Search</span>
+            <input type="search" id="q" placeholder="Search model, e.g. Prado">
+          </label>
+
+          <div class="seg" id="fCond" role="group" aria-label="Condition">
+            <button data-v="" class="on">All</button>
+            <button data-v="New">Brand new</button>
+            <button data-v="Reconditioned">Recon</button>
+          </div>
+
+          <label class="field"><span>Brand</span><select id="fBrand"></select></label>
+          <label class="field"><span>Model</span><select id="fModel"></select></label>
+
+          <div class="field">
+            <span>Price range <b id="priceOut"></b></span>
+            <div class="range" id="priceRange">
+              <input type="range" id="pMin" aria-label="Minimum price">
+              <input type="range" id="pMax" aria-label="Maximum price">
+              <i class="range__fill" id="pFill"></i>
+            </div>
+          </div>
+
+          <div class="field field--row">
+            <label><span>Year from</span><select id="yMin"></select></label>
+            <label><span>to</span><select id="yMax"></select></label>
+          </div>
+
+          <div class="field"><span>Body type</span><div class="chips" id="fBody"></div></div>
+          <div class="field"><span>Fuel</span><div class="chips" id="fFuel"></div></div>
+          <p class="filters__note">Prices are indicative. Call us for today's price.</p>
+        </aside>
+
+        <div class="results">
+          <div class="results__bar">
+            <button class="btn btn--ghost btn--sm filters__open" id="filtersOpen">Filters</button>
+            <p><strong id="count">0</strong> cars found</p>
+            <label class="sort"><span class="sr">Sort</span>
+              <select id="sort">
+                <option value="new">Newest first</option>
+                <option value="pa">Price: low to high</option>
+                <option value="pd">Price: high to low</option>
+                <option value="ya">Year: oldest first</option>
+              </select>
+            </label>
+          </div>
+          <div class="active" id="activeChips"></div>
+          <div class="grid" id="grid"></div>
+          <p class="empty" id="empty" hidden>No cars match these filters. <button class="link" id="reset2">Reset filters</button></p>
+          <div class="more"><button class="btn btn--ghost" id="more">Show more cars</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STORY (pinned scroll) ============ -->
+    <section class="story" id="story">
+      <div class="story__img"><img src="assets/showroom.webp" alt="Car Selection showroom, Gulshan" loading="lazy"></div>
+      <div class="story__text">
+        <p class="eyebrow">Our story</p>
+        <p class="story__big" id="storyBig">Since <em>1997</em>, we have imported Japan's best-graded cars from USS and I-AUC auctions through Cross Continent Corporation, so every car on our floor is one we would drive ourselves.</p>
+        <div class="story__cols">
+          <div><h4>Graded imports</h4><p>We buy only top-grade, good-condition cars from Japan's most trusted auctions.</p></div>
+          <div><h4>Our own buildings</h4><p>Showrooms in Paltan, Baridhara and Gulshan, all in buildings we own.</p></div>
+          <div><h4>After-sales care</h4><p>We stay with you after the sale, with honest and skilled staff.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="awards">
+      <div class="section-head reveal">
+        <p class="eyebrow">Achievement</p>
+        <h2 class="h2">National Tax Card awarded <em>Highest Taxpayer</em>, 11 years in a row</h2>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+      <div class="members reveal">
+        <span>Vice President-1, BARVIDA</span>
+        <span>Lifetime member, Baridhara Society</span>
+        <span>Member, Lions Club</span>
+      </div>
+    </section>
+
+    <!-- ============ PROPRIETOR ============ -->
+    <section class="quote">
+      <blockquote class="reveal">
+        <p>“We are committed to total customer satisfaction by identifying their specific needs, translating them into quality vehicles, and providing dependable after-sales services.”</p>
+        <footer><strong>Aslam Serniabath</strong><span>CIP · Proprietor, Car Selection</span></footer>
+      </blockquote>
+    </section>
+
+    <!-- ============ SHOWROOMS ============ -->
+    <section class="showrooms" id="showrooms">
+      <div class="section-head reveal">
+        <p class="eyebrow">Visit us</p>
+        <h2 class="h2">Our <em>showrooms</em></h2>
+      </div>
+      <div class="rooms">
+        <article class="room reveal">
+          <h3>Baridhara</h3>
+          <p>Plot #44, Pragati Sarani Main Road, Block J, Baridhara, Dhaka 1212</p>
+          <a href="tel:+8801911107938">+88 01911-107938</a>
+          <a href="tel:+8801911438616">+88 01911-438616</a>
+          <a href="mailto:carselection002@gmail.com">carselection002@gmail.com</a>
+          <a class="room__map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Car+Selection+Pragati+Sarani+Baridhara+Dhaka">Open in Maps →</a>
+        </article>
+        <article class="room reveal">
+          <h3>Paltan</h3>
+          <p>86/1 Inner Circular (VIP) Road, Naya Paltan, Dhaka 1000</p>
+          <a href="tel:+8801731794855">+88 01731-794855</a>
+          <a href="tel:+8801615550834">+88 01615-550834</a>
+          <a href="tel:+8801711325838">+88 01711-325838</a>
+          <a href="mailto:carselection001@gmail.com">carselection001@gmail.com</a>
+          <a class="room__map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=86/1+Inner+Circular+VIP+Road+Naya+Paltan+Dhaka">Open in Maps →</a>
+        </article>
+        <article class="room reveal">
+          <h3>Gulshan <small>Coming soon</small></h3>
+          <p>House 3/A, 126 Gulshan Avenue, Road 111, Gulshan-2, Dhaka</p>
+          <a href="mailto:carselection002@gmail.com">carselection002@gmail.com</a>
+          <a class="room__map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=126+Gulshan+Avenue+Gulshan-2+Dhaka">Open in Maps →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+      <h2 class="reveal">Your next car is <em>waiting</em>.</h2>
+      <div class="cta__btns reveal">
+        <a class="btn btn--red" href="tel:+8801843774029">Call sales</a>
+        <a class="btn btn--ghost" href="#inventory">Browse inventory</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="assets/car-logo.png" alt="Car Selection">
+    <p>Brand new &amp; reconditioned vehicle importer, wholesaler and retailer.</p>
+    <p class="foot__small">© <span id="yr"></span> Car Selection. All rights reserved.</p>
+  </footer>
+
+  <!-- ============ CAR DETAIL MODAL ============ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="modal__x" data-close aria-label="Close">×</button>
+      <div class="modal__gallery">
+        <img id="mImg" alt="">
+        <div class="thumbs" id="mThumbs"></div>
+      </div>
+      <div class="modal__body">
+        <p class="hero__meta"><span class="tag" id="mCond"></span><span id="mBrand"></span></p>
+        <h3 id="mTitle"></h3>
+        <p class="modal__price" id="mPrice"></p>
+        <dl class="specs" id="mSpecs"></dl>
+        <div class="modal__desc" id="mDesc"></div>
+
+        <details class="emi">
+          <summary>Loan calculator</summary>
+          <div class="emi__grid">
+            <label>Down payment (%)<input type="number" id="eDown" value="30" min="0" max="90"></label>
+            <label>Interest (% / yr)<input type="number" id="eRate" value="10" min="0" max="30" step="0.5"></label>
+            <label>Period (months)<input type="number" id="eMonths" value="48" min="6" max="96" step="6"></label>
+          </div>
+          <p>Monthly payment ≈ <strong id="eOut"></strong></p>
+        </details>
+
+        <form class="drive" id="drive">
+          <h4>Book a test drive</h4>
+          <div class="drive__grid">
+            <input required name="name" placeholder="Your name" autocomplete="name">
+            <input required name="phone" type="tel" placeholder="Phone" autocomplete="tel">
+          </div>
+          <div class="drive__btns">
+            <button class="btn btn--red" type="submit">Send request</button>
+            <a class="btn btn--ghost" href="tel:+8801843774029">Call now</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
