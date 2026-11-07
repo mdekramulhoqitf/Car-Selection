@@ -8,7 +8,7 @@
   --red: #d9182b;
   --red-2: #ff3b4e;
   --gold: #c9a96e;
-  --serif: "Bodoni Moda", Georgia, serif;
+  --display: "Sora", system-ui, sans-serif;
   --sans: "Manrope", system-ui, sans-serif;
   --ease: cubic-bezier(.22, .8, .22, 1);
   --pad: clamp(16px, 4vw, 64px);
@@ -31,7 +31,7 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
-em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold); }
+em { font-family: var(--display); font-style: normal; font-weight: 400; color: var(--gold); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 :focus-visible { outline: 2px solid var(--red-2); outline-offset: 3px; }
 
@@ -114,7 +114,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 
 .hero__info { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px 40px; margin-top: 18px; }
 .hero__meta { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.hero__model { grid-column: 1; margin: 0; font: 400 clamp(30px, 4.4vw, 58px)/1.05 var(--serif); font-style: italic; letter-spacing: -.01em; }
+.hero__model { grid-column: 1; margin: 0; font: 400 clamp(30px, 4.4vw, 58px)/1.05 var(--display); letter-spacing: -.03em; }
 .hero__specs { grid-column: 1; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 4px 0 0; padding: 0; list-style: none; color: #cfcbc3; font-size: 14px; }
 .hero__specs li::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 9px 2px 0; border-radius: 50%; background: var(--red); }
 .hero__price { grid-column: 2; grid-row: 1 / 3; text-align: right; }
@@ -148,7 +148,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .brand { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 150px; padding: 22px; background: var(--bg); text-align: left; overflow: hidden; transition: background .4s; }
 .brand::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(217, 24, 43, .25), transparent 60%); opacity: 0; transition: opacity .4s; }
 .brand:hover::before { opacity: 1; }
-.brand b { position: relative; font: 500 24px/1.1 var(--serif); font-style: italic; }
+.brand b { position: relative; font: 500 24px/1.1 var(--display); }
 .brand span { position: relative; color: var(--muted); font-size: 13px; }
 .brand span::after { content: " →"; color: var(--red-2); opacity: 0; transition: opacity .3s, margin .3s; }
 .brand:hover span::after { opacity: 1; margin-left: 4px; }
@@ -161,7 +161,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .type:hover img { transform: scale(1.06); }
 .type::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .85)); }
 .type__label { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px; display: flex; justify-content: space-between; align-items: end; }
-.type__label b { font: 500 clamp(28px, 3vw, 40px)/1 var(--serif); font-style: italic; }
+.type__label b { font: 500 clamp(28px, 3vw, 40px)/1 var(--display); }
 .type__label span { font-size: 13px; color: #ddd; }
 
 /* ================= INVENTORY ================= */
@@ -259,7 +259,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 /* ================= QUOTE ================= */
 .quote { padding: clamp(60px, 10vw, 140px) var(--pad); background: var(--bg-2); }
 .quote blockquote { max-width: 980px; margin: 0 auto; text-align: center; }
-.quote p { margin: 0 0 28px; font: 400 clamp(24px, 3.2vw, 44px)/1.3 var(--serif); font-style: italic; }
+.quote p { margin: 0 0 28px; font: 400 clamp(24px, 3.2vw, 44px)/1.3 var(--display); }
 .quote footer { display: grid; gap: 4px; color: var(--muted); font-size: 14px; }
 .quote footer strong { color: var(--text); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; }
 
@@ -267,7 +267,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .showrooms { padding: clamp(80px, 12vw, 160px) 0 clamp(40px, 6vw, 80px); }
 .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 0 var(--pad); }
 .room { display: flex; flex-direction: column; gap: 8px; padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
-.room h3 { margin: 0 0 4px; font: 500 30px/1.1 var(--serif); font-style: italic; }
+.room h3 { margin: 0 0 4px; font: 500 30px/1.1 var(--display); }
 .room h3 small { font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-left: 8px; }
 .room p { margin: 0 0 8px; color: var(--muted); }
 .room a { width: fit-content; }
