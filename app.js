@@ -49,29 +49,31 @@
 
   /* ================= HERO 3D STAGE ================= */
   const FEATURED = ['2024-toyota-land-cruiser-lc300', '2020-range-rover-autobiography-review', '2025-toyota-land-cruiser-prado',
-    'mercedes-benz-c-class-2024-bset-sedan', 'brand-new-land-cruiser-zx-2023', 'bmw-328i-sport-version-2024-best-sedan',
+    'mercedes-benz-c-class-2024-bset-sedan', 'brand-new-land-cruiser-zx-2023', 'bmw-328i-sport-version-2024-best-sedan', 'honda-civic-2020-best-review',
     'toyota-vellfire-executive-lounge-hybrid-ready-st', '2023-toyota-rav4-hybrid-adventure-trd'].map(id => byId[id]).filter(Boolean);
   const NAMES = { // display names for the hero (listing titles carry SEO words)
     '2024-toyota-land-cruiser-lc300': 'Land Cruiser LC300', '2020-range-rover-autobiography-review': 'Range Rover Autobiography',
     '2025-toyota-land-cruiser-prado': 'Land Cruiser Prado', 'mercedes-benz-c-class-2024-bset-sedan': 'C-Class',
-    'brand-new-land-cruiser-zx-2023': 'Land Cruiser ZX', 'bmw-328i-sport-version-2024-best-sedan': '328i Sport',
+    'brand-new-land-cruiser-zx-2023': 'Land Cruiser ZX', 'bmw-328i-sport-version-2024-best-sedan': '328i Sport', 'honda-civic-2020-best-review': 'Civic',
     'toyota-vellfire-executive-lounge-hybrid-ready-st': 'Vellfire Executive Lounge', '2023-toyota-rav4-hybrid-adventure-trd': 'RAV4 Adventure Hybrid'
   };
   const track = $('#track'), info = $('#heroInfo'), bar = $('#bar');
   let active = 0, timer = null, swapT = null;
   const AUTOPLAY = 6500;
 
+  // every featured car needs a background-removed assets/cars/<id>-hero.webp
   track.innerHTML = FEATURED.map((c, i) => `<div class="slide" data-i="${i}" role="group" aria-label="${esc(c.brand)} ${esc(NAMES[c.id])}">
-      <img src="${c.images[0]}" alt="${esc(c.title)}" ${i > 2 ? 'loading="lazy"' : ''}></div>`).join('');
+      <img src="assets/cars/${c.id}-hero.webp" alt="${esc(c.title)}" ${i > 2 ? 'loading="lazy"' : ''}></div>`).join('');
   const slides = $$('.slide', track);
   $('#tot').textContent = String(FEATURED.length).padStart(2, '0');
+  // one segment per car; the autoplay bar lives inside the active segment
+  $('#segs').insertAdjacentHTML('beforeend', FEATURED.map((c, i) => `<button class="pip" data-i="${i}" aria-label="Show ${esc(NAMES[c.id])}"><i></i></button>`).join(''));
+  const segs = $$('.pip');
+  segs.forEach(s => s.addEventListener('click', () => go(+s.dataset.i)));
 
-  const slideTransform = off => {
-    const a = Math.abs(off), s = Math.sign(off);
-    const narrow = innerWidth < 760;
-    const x = s * (narrow ? 62 : 46) * Math.min(a, 2.2);
-    return `translate3d(${x}%,0,${-a * 320}px) rotateY(${-s * Math.min(a, 2) * 32}deg)`;
-  };
+  // one car on stage; the outgoing one drives off one side, the next rolls in from the other
+  // active car gets no transform at all: a composited 3D layer is resampled by the GPU and looks soft
+  const slideTransform = off => off ? `translate3d(${Math.sign(off) * 55}%,0,-260px)` : 'none';
   function layout() {
     const n = FEATURED.length;
     slides.forEach((el, i) => {
@@ -81,13 +83,16 @@
       const a = Math.abs(off);
       el.dataset.base = slideTransform(off);
       el.style.transform = el.dataset.base;
-      el.style.opacity = a > 2 ? 0 : a === 0 ? 1 : a === 1 ? .55 : .18;
-      el.style.filter = a ? `brightness(${a === 1 ? .6 : .35}) blur(${a > 1 ? 2 : 0}px)` : 'none';
+      el.style.opacity = a ? 0 : 1;
+      el.style.filter = a ? 'brightness(.3) blur(6px)' : 'none';
       el.style.zIndex = 10 - a;
-      el.style.pointerEvents = a > 1 ? 'none' : 'auto';
+      el.style.pointerEvents = a ? 'none' : 'auto';
       el.classList.toggle('is-active', a === 0);
       el.setAttribute('aria-hidden', a !== 0);
     });
+    segs.forEach((s, i) => { s.classList.toggle('is-active', i === active); s.classList.toggle('is-done', i < active); });
+    const slot = $('i', segs[active]);
+    if (bar.parentNode !== slot) slot.appendChild(bar); // re-inserting would cancel the running progress transition
   }
   function fillInfo() {
     const c = FEATURED[active];
@@ -96,7 +101,9 @@
     $('#hModel').textContent = NAMES[c.id];
     $('#hSpecs').innerHTML = [c.year, c.fuel, c.drive, c.transmission, c.body].filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
     $('#hPrice').textContent = money(c.price);
-    $('#heroWord').textContent = NAMES[c.id].split(' ').slice(-1)[0].toUpperCase();
+    const word = $('#heroWord');
+    word.textContent = c.brand.toUpperCase();
+    word.style.fontSize = `min(${(95 / c.brand.length).toFixed(1)}vw, 280px)`; // long brand names still fit
     $('#cur').textContent = String(active + 1).padStart(2, '0');
   }
   function go(i) {
@@ -139,15 +146,8 @@
     const dx = e.clientX - sx; sx = null;
     if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1));
   });
-  // subtle 3D tilt that follows the mouse
-  const hero = $('#hero');
+  // no mouse tilt: rotating the photo in 3D made it render blurry
   if (fine && !reduced) {
-    hero.addEventListener('mousemove', e => {
-      const el = slides[active];
-      const rx = (e.clientY / innerHeight - .5) * -6, ry = (e.clientX / innerWidth - .5) * 10;
-      el.style.transform = `${el.dataset.base} rotateX(${rx}deg) rotateY(${ry}deg)`;
-    });
-    hero.addEventListener('mouseleave', () => { slides[active].style.transform = slides[active].dataset.base; });
     $('#stage').addEventListener('mouseenter', pause);
     $('#stage').addEventListener('mouseleave', restartTimer);
   }
@@ -160,7 +160,7 @@
 
   /* ================= BRANDS ================= */
   const brands = uniq(CARS.map(c => c.brand)).sort((a, b) => count('brand', b) - count('brand', a));
-  $('#brandGrid').innerHTML = brands.map(b => `<button class="brand reveal" data-brand="${esc(b)}"><b>${esc(b)}</b><span>${count('brand', b)} ${count('brand', b) > 1 ? 'cars' : 'car'}</span></button>`).join('');
+  $('#brandGrid').innerHTML = brands.map(b => `<button class="brand reveal" data-brand="${esc(b)}"><i class="brand__logo" style="--logo: url('assets/brands/${b.toLowerCase().replace(/\s+/g, '-')}.svg')" aria-hidden="true"></i><b>${esc(b)}</b><span>${count('brand', b)} ${count('brand', b) > 1 ? 'cars' : 'car'}</span></button>`).join('');
   $$('.brand').forEach(el => {
     el.addEventListener('mousemove', e => {
       const r = el.getBoundingClientRect();
@@ -170,11 +170,15 @@
   });
 
   /* ================= BODY TYPES ================= */
-  const TYPE_IMG = { SUV: '2020-range-rover-autobiography-review', Sedan: 'mercedes-benz-c-class-2024-bset-sedan', Microbus: 'toyota-vellfire-executive-lounge-hybrid-ready-st', Hatchback: 'new-toyota-yaris-cross-z-hybrid-2024', Van: 'toyota-freezer-low-box-van-2020' };
+  // each of these has a background-removed assets/cars/<id>-hero.webp
+  const TYPE_IMG = { SUV: '2025-toyota-land-cruiser-prado', Sedan: 'bmw-328i-sport-version-2024-best-sedan', Microbus: 'toyota-vellfire-executive-lounge-hybrid-ready-st', Hatchback: 'new-toyota-yaris-cross-z-hybrid-2024', Van: 'toyota-freezer-low-box-van-2020' };
   const bodies = uniq(CARS.map(c => c.body)).sort((a, b) => count('body', b) - count('body', a));
-  $('#typeRail').innerHTML = bodies.map(b => {
-    const car = byId[TYPE_IMG[b]] || CARS.find(c => c.body === b);
-    return `<button class="type" data-body="${esc(b)}"><img src="${car.images[0]}" alt="" loading="lazy"><span class="type__label"><b>${esc(b)}</b><span>${count('body', b)} in stock →</span></span></button>`;
+  $('#typeRail').innerHTML = bodies.map((b, i) => {
+    const src = TYPE_IMG[b] ? `assets/cars/${TYPE_IMG[b]}-hero.webp` : CARS.find(c => c.body === b).images[0];
+    return `<button class="type" data-body="${esc(b)}">
+      <span class="type__name"><small>${String(i + 1).padStart(2, '0')}</small><b>${esc(b)}</b></span>
+      <img src="${src}" alt="" loading="lazy">
+      <span class="type__meta"><span>${count('body', b)} in stock</span><i class="type__go" aria-hidden="true">→</i></span></button>`;
   }).join('');
   $$('.type').forEach(el => el.addEventListener('click', () => { resetFilters(false); state.body = [el.dataset.body]; syncUI(); render(); scrollTo('#inventory'); }));
 
@@ -439,11 +443,11 @@
     }
   });
 
-  // story: words light up as you read, image drifts
+  // story: words light up as you read; showroom photo eases in at full frame (no crop)
   const big = $('#storyBig');
   big.innerHTML = big.innerHTML.split(/(<em>.*?<\/em>|\s+)/).map(w => w.trim() ? `<span class="w">${w}</span>` : w).join('');
   gsap.to('#storyBig .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: big, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-  gsap.fromTo('.story__img img', { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.story__img', { scale: .92, opacity: .4 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.story__img', start: 'top bottom', end: 'center center', scrub: true } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
