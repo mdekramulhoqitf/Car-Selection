@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/car-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,17 +29,17 @@
   <main id="top">
     <!-- ============ HERO: 3D SHOWROOM STAGE ============ -->
     <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured cars">
-      <div class="hero__glow"></div>
-      <div class="hero__bgword" id="heroWord" aria-hidden="true">PRADO</div>
+      <div class="hero__spot" aria-hidden="true"></div>
+      <div class="hero__bgword" id="heroWord" aria-hidden="true">TOYOTA</div>
 
       <div class="hero__head">
-        <p class="eyebrow">Since 1997 · Dhaka</p>
-        <h1 class="hero__title">The <em>finest</em> collection<br>of cars in Bangladesh</h1>
+        <p class="hero__eyebrow">Since 1997 · Dhaka</p>
+        <h1 class="hero__title">The <i>finest</i> collection of cars in Bangladesh</h1>
       </div>
 
       <div class="stage" id="stage">
+        <div class="stage__floor" aria-hidden="true"></div>
         <div class="stage__track" id="track"></div>
-        <div class="stage__floor"></div>
       </div>
 
       <div class="hero__info" id="heroInfo" aria-live="polite">
@@ -51,17 +51,19 @@
         <ul class="hero__specs" id="hSpecs"></ul>
         <div class="hero__price"><small>Price from</small><strong id="hPrice">৳ 3.08 Cr</strong></div>
         <div class="hero__cta">
-          <button class="btn btn--red" id="hView">View details</button>
+          <button class="btn btn--gold" id="hView">View details</button>
           <a class="btn btn--ghost" href="#inventory">Browse all cars</a>
         </div>
       </div>
 
       <div class="hero__controls">
         <button class="arrow" id="prev" aria-label="Previous car"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="counter"><span id="cur">01</span><i><b id="bar"></b></i><span id="tot">08</span></div>
+        <div class="counter">
+          <span class="counter__num"><b id="cur">01</b><small>/ <span id="tot">08</span></small></span>
+          <div class="segs" id="segs"><b class="segs__bar" id="bar"></b></div>
+        </div>
         <button class="arrow" id="next" aria-label="Next car"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <a href="#stats" class="scrollcue" aria-label="Scroll down"><span></span></a>
     </section>
 
     <!-- ============ STATS ============ -->
@@ -163,7 +165,7 @@
 
     <!-- ============ STORY (pinned scroll) ============ -->
     <section class="story" id="story">
-      <div class="story__img"><img src="assets/showroom.webp" alt="Car Selection showroom, Gulshan" loading="lazy"></div>
+      <div class="story__img"><img src="assets/showroom.webp" alt="Car Selection showroom, Gulshan" width="2000" height="1116" loading="lazy"></div>
       <div class="story__text">
         <p class="eyebrow">Our story</p>
         <p class="story__big" id="storyBig">Since <em>1997</em>, we have imported Japan's best-graded cars from USS and I-AUC auctions through Cross Continent Corporation, so every car on our floor is one we would drive ourselves.</p>
